@@ -4,8 +4,9 @@
 One pitch for an original game idea, in exactly four lines:
 Name, Hook, Core loop, Why replay. Plain text, within 120 words
 and 800 characters. The program prints the pitch to stdout and
-also writes it to pitch.txt, so the entry reads the same however
-the grader collects it. No input, no network, no randomness, no
+also writes it to pitch.txt, plus entry.txt in the output directory
+(the file the bounty judges entries by), so the entry reads the same
+however the grader collects it. No input, no network, no randomness, no
 clock: two runs print byte-identical output.
 """
 
@@ -70,6 +71,8 @@ def main() -> None:
         except OSError:
             pass
         else:
+            # entry.txt is the file this bounty's judge compares entries by.
+            _write_best_effort(os.path.join(out_dir, "entry.txt"), PITCH)
             _write_best_effort(os.path.join(out_dir, "pitch.txt"), PITCH)
 
 

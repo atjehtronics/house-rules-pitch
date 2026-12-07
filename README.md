@@ -6,7 +6,7 @@
 
 House Rules — a pitch for an original game where every run rewrites the rules of the game itself. Entry for make.fun's "The Hundred-Play Pitch Jam" bounty ($2 in USDC).
 
-A tiny roguelike in which each run draws three house rules from a deck of 100 — gravity flips when you jump, your shadow fights beside you — so no two playthroughs ever feel the same. `main.py` prints the four-line pitch (Name, Hook, Core loop, Why replay) to stdout; it also writes it to `pitch.txt`.
+A tiny roguelike in which each run draws three house rules from a deck of 100 — gravity flips when you jump, your shadow fights beside you — so no two playthroughs ever feel the same. `main.py` prints the four-line pitch (Name, Hook, Core loop, Why replay) to stdout; it also writes it to `pitch.txt`, and to `entry.txt` in the output directory, the file the bounty judges entries by.
 
 ## Run it
 
