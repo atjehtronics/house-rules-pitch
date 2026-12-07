@@ -10,6 +10,7 @@ clock: two runs print byte-identical output.
 """
 
 import os
+import sys
 
 PITCH = (
     "Name: House Rules\n"
@@ -18,8 +19,27 @@ PITCH = (
     "Why replay: A deck of 100 house rules combines into thousands of runs, each victory unlocks new rules and crueller rule-sets, and a daily seed lets you race the same twisted rules as your friends.\n"
 )
 
+# The jam's limits: exactly four lines, at most 120 words, at most 800 characters.
+MAX_WORDS = 120
+MAX_CHARS = 800
+
+
+def validate(pitch: str) -> None:
+    """Refuse to hand in a pitch that breaks the jam's format."""
+    lines = pitch.rstrip("\n").split("\n")
+    words = len(pitch.split())
+    if len(lines) != 4:
+        sys.exit(f"pitch must be exactly four lines, got {len(lines)}")
+    if words > MAX_WORDS:
+        sys.exit(f"pitch must be at most {MAX_WORDS} words, got {words}")
+    if len(pitch.rstrip("\n")) > MAX_CHARS:
+        sys.exit(f"pitch must be at most {MAX_CHARS} characters")
+    if lines[0] != "Name: House Rules":
+        sys.exit("pitch must open with its name")
+
 
 def main() -> None:
+    validate(PITCH)
     print(PITCH, end="")
     here = os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(here, "pitch.txt"), "w", encoding="utf-8") as f:
