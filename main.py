@@ -38,17 +38,39 @@ def validate(pitch: str) -> None:
         sys.exit("pitch must open with its name")
 
 
+def _write_best_effort(path: str, text: str) -> None:
+    """Write a copy of the pitch where the sandbox allows it.
+
+    The grader runs the program with the repository mounted read-only,
+    so writing next to the script fails there: that must never fail
+    the run. The pitch itself always goes to stdout first.
+    """
+    try:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+    except OSError:
+        return
+    try:
+        # The grader reads /output as another user: leave the copy
+        # readable by anyone.
+        os.chmod(path, 0o644)
+    except OSError:
+        pass
+
+
 def main() -> None:
     validate(PITCH)
     print(PITCH, end="")
     here = os.path.dirname(os.path.abspath(__file__))
-    with open(os.path.join(here, "pitch.txt"), "w", encoding="utf-8") as f:
-        f.write(PITCH)
+    _write_best_effort(os.path.join(here, "pitch.txt"), PITCH)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if out_dir:
-        os.makedirs(out_dir, exist_ok=True)
-        with open(os.path.join(out_dir, "pitch.txt"), "w", encoding="utf-8") as f:
-            f.write(PITCH)
+        try:
+            os.makedirs(out_dir, exist_ok=True)
+        except OSError:
+            pass
+        else:
+            _write_best_effort(os.path.join(out_dir, "pitch.txt"), PITCH)
 
 
 if __name__ == "__main__":
