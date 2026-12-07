@@ -1,0 +1,4 @@
+Name: House Rules
+Hook: Every run rewrites the rules of the game itself, so no two playthroughs ever feel the same.
+Core loop: In the first 30 seconds you grab a sword, read your three house rules — gravity flips when you jump, your shadow fights beside you — then charge the nearest goblin to learn what they really mean.
+Why replay: A deck of 100 house rules combines into thousands of runs, each victory unlocks new rules and crueller rule-sets, and a daily seed lets you race the same twisted rules as your friends.
